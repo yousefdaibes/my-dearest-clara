@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Dearest Clara</title>
+<style>
+body, html {
+  margin:0;
+  padding:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  font-family: Georgia, serif;
+  background: linear-gradient(to bottom, #fff7fb, #ffeef8);
+  color: #333;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+#app {
+  width: 80%;
+  max-width: 900px;
+  height: 90%;
+  position: relative;
+  text-align:center;
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+h1 {
+  font-size: 52px;
+  color: #ff5c8a;
+  margin-bottom: 30px;
+}
+
+p {
+  font-size: 26px;
+  line-height: 1.8;
+  opacity:0;
+  transition: opacity 1s ease-in-out;
+  margin:0;
+}
+
+button {
+  margin-top: 30px;
+  padding:12px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:25px;
+  background:#ff8fb1;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#ff5c8a;
+}
+
+/* Upright hearts */
+.heart {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #ff69b4;
+  transform: rotate(-45deg);
+  pointer-events:none;
+  opacity:0.7;
+}
+
+.heart::before,
+.heart::after {
+  content:'';
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:#ff69b4;
+  border-radius:50%;
+}
+
+.heart::before {
+  top:0;
+  left:10px;
+}
+
+.heart::after {
+  top:-10px;
+  left:0;
+}
+
+@keyframes floatUp {
+  0% {transform: translateY(0) rotate(-45deg); opacity:0.7;}
+  100% {transform: translateY(-900px) rotate(-45deg); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <h1>My Dearest Clara</h1>
+  <p id="letter"></p>
+  <button id="nextBtn">Start ❤️</button>
+</div>
+
+<script>
+const paragraphs = [
+`From yousef :)`,
+`“Welcome to our tiny corner of the web!!! I made it just for you. :).`,
+`It’s been a month (a wonderful ten years with you, my darling). Just four weeks, and somehow it already feels like I’ve known the comfort of you for a lifetime.`,
+`And somehow, it all makes me feel like I’m exactly where I’m meant to be. You make patience feel like kindness, love feel like air, and closeness feel like sunlight pouring through windows I didn’t even know needed opening.`,
+`I am endlessly grateful for you, Clara, my love. For the thoughtfulness you show in everything you do, for the little gestures that make me feel seen and cared for, and for the quiet joy you carry without even realizing the light you spread. I could spend forever simply noticing all the ways you make this world a better place.`,
+`You, my dear, have a beauty that goes far beyond appearances. It lives in the way you move through the world, effortless and light, no matter what life places in your path. There’s a blissful radiance in your presence, a quiet kind of magic that softens everything around you and makes life feel brighter just by being near you.`,
+`You are truly one of a kind, endlessly inspiring. Your smile is a gentle miracle, your laugh a warm reminder that joy exists, and your heart… your heart is a treasure I feel endlessly grateful to know.`,
+`Thank you for being you. For letting me in, for laughing with me, for teaching me to notice the little wonders of life again, and for somehow seeing me, all of me, and deciding that I am enough. You make me want to be better, and still, you love me exactly as I am.`,
+`So here we are, one month in, and I feel like I’ve only just begun to understand the depth of everything you are, everything you bring into my life, and everything I hope to give you in return. I don’t know how I got so lucky, but every heartbeat reminds me that I did, and that I get to keep being grateful for you every single day.`,
+`Thank you for bearing with me, for walking beside me, for being my soft place and my brightest joy. I hope that, in time, I can make you feel even a fraction of the love, warmth, and gratitude you make me feel every moment we share.`,
+`Here’s to this first month, and to all the months ahead filled with laughter, patience, love, and all the quiet, extraordinary things that make us us.`,
+`Forever yours ❤️ — yousef`
+];
+
+let index = 0;
+const letterEl = document.getElementById('letter');
+const btn = document.getElementById('nextBtn');
+
+function showParagraph() {
+  if(index < paragraphs.length){
+    letterEl.textContent = paragraphs[index];
+    letterEl.style.opacity = 1;
+    index++;
+    if(index === paragraphs.length){
+      btn.textContent = "Click here for a secret 💌";
+      btn.onclick = showSecret;
+    } else {
+      btn.textContent = "Next →";
+    }
+  }
+}
+
+function showSecret() {
+  letterEl.textContent = "You're my favorite and I can't wait to spend forever with you baby. ❤️";
+  letterEl.style.opacity = 1;
+  btn.style.display = 'none';
+}
+
+btn.addEventListener('click', () => {
+  letterEl.style.opacity = 0;
+  setTimeout(showParagraph, 500);
+});
+
+// Hearts logic: mostly around the text
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className='heart';
+  
+  // Keep hearts mostly around the app container
+  const appRect = document.getElementById('app').getBoundingClientRect();
+  const x = appRect.left + Math.random() * appRect.width;
+  const y = appRect.top + Math.random() * appRect.height;
+  heart.style.left = x + 'px';
+  heart.style.top = y + 'px';
+  
+  const size = 15 + Math.random() * 20;
+  heart.style.width = heart.style.height = size + 'px';
+  heart.style.animation = `floatUp ${7 + Math.random()*5}s linear forwards`;
+  
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(), 12000);
+}
+
+setInterval(createHeart, 400);
+
+</script>
+
+</body>
+</html>
